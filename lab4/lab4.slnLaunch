@@ -1,0 +1,15 @@
+[
+  {
+    "Name": "Lab 4 - both MPI programs",
+    "Projects": [
+      {
+        "Path": "integral.vcxproj",
+        "Action": "StartWithoutDebugging"
+      },
+      {
+        "Path": "matvec.vcxproj",
+        "Action": "StartWithoutDebugging"
+      }
+    ]
+  }
+]

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <ProjectMpiSdk>$(MSBuildThisFileDirectory).msmpi-sdk</ProjectMpiSdk>
+    <MpiIncludeDir Condition="Exists('$(ProjectMpiSdk)\Include\mpi.h')">$(ProjectMpiSdk)\Include</MpiIncludeDir>
+    <MpiLibraryDir Condition="Exists('$(ProjectMpiSdk)\Lib\x64\msmpi.lib')">$(ProjectMpiSdk)\Lib\x64</MpiLibraryDir>
+    <UserMpiSdk>$(LocalAppData)\Microsoft\MSMPI-SDK</UserMpiSdk>
+    <SystemMpiSdk>$(MSBuildProgramFiles32)\Microsoft SDKs\MPI</SystemMpiSdk>
+    <MpiIncludeDir Condition="'$(MpiIncludeDir)'=='' and '$(MSMPI_INC)'!='' and Exists('$(MSMPI_INC)\mpi.h')">$(MSMPI_INC)</MpiIncludeDir>
+    <MpiIncludeDir Condition="'$(MpiIncludeDir)'=='' and Exists('$(SystemMpiSdk)\Include\mpi.h')">$(SystemMpiSdk)\Include</MpiIncludeDir>
+    <MpiIncludeDir Condition="'$(MpiIncludeDir)'==''">$(UserMpiSdk)\Include</MpiIncludeDir>
+    <MpiLibraryDir Condition="'$(MpiLibraryDir)'=='' and '$(MSMPI_LIB64)'!='' and Exists('$(MSMPI_LIB64)\msmpi.lib')">$(MSMPI_LIB64)</MpiLibraryDir>
+    <MpiLibraryDir Condition="'$(MpiLibraryDir)'=='' and Exists('$(SystemMpiSdk)\Lib\x64\msmpi.lib')">$(SystemMpiSdk)\Lib\x64</MpiLibraryDir>
+    <MpiLibraryDir Condition="'$(MpiLibraryDir)'==''">$(UserMpiSdk)\Lib\x64</MpiLibraryDir>
+    <MpiLauncher Condition="'$(MSMPI_BIN)'!='' and Exists('$(MSMPI_BIN)\mpiexec.exe')">$(MSMPI_BIN)\mpiexec.exe</MpiLauncher>
+    <MpiLauncher Condition="'$(MpiLauncher)'==''">$(ProgramW6432)\Microsoft MPI\Bin\mpiexec.exe</MpiLauncher>
+    <IncludePath>$(MpiIncludeDir);$(IncludePath)</IncludePath>
+  </PropertyGroup>
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <AdditionalIncludeDirectories>$(MpiIncludeDir);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ClCompile>
+    <Link>
+      <AdditionalLibraryDirectories>$(MpiLibraryDir);%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>msmpi.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+</Project>

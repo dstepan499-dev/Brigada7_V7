@@ -1,0 +1,15 @@
+[
+  {
+    "Name": "Lab 3 - both programs",
+    "Projects": [
+      {
+        "Path": "integral.vcxproj",
+        "Action": "StartWithoutDebugging"
+      },
+      {
+        "Path": "gcd.vcxproj",
+        "Action": "StartWithoutDebugging"
+      }
+    ]
+  }
+]
